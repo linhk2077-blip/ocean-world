@@ -9,311 +9,421 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
 
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--cyan:#72f5e8;--white:#eaffff}
-body{
- color:var(--white);font-family:Nunito,sans-serif;
- min-height:100vh;overflow:hidden;
- background:radial-gradient(ellipse at 50% 100%,#075a70,transparent 60%),linear-gradient(145deg,#031426,#062d4a 60%,#031525);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:linear-gradient(110deg,transparent,rgba(100,255,240,.07),transparent);
- animation:light 9s infinite alternate;
+
+:root {
+  --cyan: #72f5e8;
+  --white: #eaffff;
 }
-@keyframes light{to{transform:translateX(30%)}}
-header{
- position:fixed;top:0;left:0;right:0;height:65px;padding:0 5%;
- display:flex;align-items:center;justify-content:space-between;
- background:#031a30bb;backdrop-filter:blur(12px);
- border-bottom:1px solid #ffffff22;z-index:20;
+
+body {
+  color: var(--white);
+  font-family: Nunito, sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, #075a70, transparent 60%),
+    linear-gradient(145deg, #031426, #062d4a 60%, #031525);
 }
-.logo{font-weight:900;letter-spacing:3px;color:var(--cyan)}
-#counter{font-size:13px}
-main{
- height:100vh;display:flex;align-items:center;justify-content:center;
- padding:85px 7% 105px;position:relative;z-index:2;
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent, rgba(100,255,240,.07), transparent);
+  animation: light 9s infinite alternate;
 }
-.slide{
- display:none;width:min(1100px,100%);
- grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;
- animation:appear .7s ease;
+
+@keyframes light {
+  to { transform: translateX(30%); }
 }
-.slide.active{display:grid}
-.slide.full{grid-template-columns:1fr;text-align:center}
-@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:4px;margin-bottom:17px}
-h1,h2{font-family:"Playfair Display",serif;line-height:1.12}
-h1{font-size:clamp(48px,8vw,90px)}
-h2{font-size:clamp(30px,4.5vw,55px)}
-.highlight{color:var(--cyan)}
-.description{color:#c7e8ed;font-size:17px;line-height:1.85;margin:22px 0}
-.fact{
- padding:15px 18px;border-left:3px solid var(--cyan);
- background:#54e5dc12;border-radius:0 12px 12px 0;
- color:#d4fffa;line-height:1.7;margin-top:18px;
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 65px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #031a30bb;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #ffffff22;
+  z-index: 20;
 }
-.visual{min-height:310px;display:flex;align-items:center;justify-content:center;position:relative}
-.creature{
- font-size:clamp(120px,22vw,220px);
- filter:drop-shadow(0 0 30px #62fff077);
- animation:float 4s ease-in-out infinite;transition:.4s;z-index:2;
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--cyan);
 }
-.creature:hover{transform:scale(1.15) rotate(5deg);filter:drop-shadow(0 0 45px #72fff2)}
-@keyframes float{50%{transform:translateY(-17px)}}
-.orbit{
- position:absolute;width:270px;height:270px;border:1px solid #72f5e833;border-radius:50%;
- animation:spin 20s linear infinite;
+
+#counter {
+  font-size: 13px;
 }
-.orbit:after{content:"✦";position:absolute;top:20px;left:35px;color:var(--cyan)}
-@keyframes spin{to{transform:rotate(360deg)}}
-button{font-family:inherit}
-.action{
- border:0;border-radius:35px;padding:14px 25px;margin-top:20px;
- background:linear-gradient(100deg,#54e5dc,#a0fff2);
- color:#05263b;font-weight:900;transition:.3s;
+
+main {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 85px 7% 105px;
+  position: relative;
+  z-index: 2;
 }
-.action:hover{transform:translateY(-4px);box-shadow:0 0 25px #5df5e5}
-footer{
- position:fixed;bottom:0;left:0;right:0;padding:13px 5%;
- display:flex;align-items:center;gap:16px;background:#031a30c9;
- backdrop-filter:blur(12px);z-index:20;
+
+.slide {
+  display: none;
+  width: 100%;
+  max-width: 1050px;
+  animation: appear .6s ease;
 }
-.progress{height:4px;flex:1;background:#23465b;border-radius:9px;overflow:hidden}
-#progressFill{height:100%;width:0;background:var(--cyan);transition:.4s}
-.navbtn{
- width:38px;height:38px;border-radius:50%;border:1px solid #65dcd9;
- background:#0a4056;color:white;font-size:20px;
+
+.slide.active {
+  display: block;
 }
-#submarine{position:fixed;bottom:58px;left:0;font-size:25px;z-index:10;transition:left .5s}
-#starCursor{
- position:fixed;z-index:100;pointer-events:none;font-size:28px;
- transform:translate(-50%,-50%);display:none;filter:drop-shadow(0 0 9px cyan)
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-@media(pointer:fine){body{cursor:none}button{cursor:none}#starCursor{display:block}}
-.bubble{
- position:fixed;border:1px solid #c6ffffaa;border-radius:50%;
- pointer-events:none;z-index:1;animation:rise 3s linear forwards
+
+.tag {
+  color: var(--cyan);
+  letter-spacing: 5px;
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 20px;
 }
-@keyframes rise{to{transform:translateY(-100vh) translateX(30px);opacity:0}}
-.fish{position:fixed;font-size:30px;opacity:.55;pointer-events:none;z-index:1;animation:swim 24s linear infinite}
-@keyframes swim{from{left:-60px}to{left:110vw}}
-#spotify{
- position:fixed;right:12px;bottom:68px;width:300px;height:152px;
- border:1px solid #ffffff33;border-radius:13px;overflow:hidden;
- z-index:30;background:#102d40;
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 8vw, 95px);
+  line-height: 1.05;
+  margin-bottom: 25px;
 }
-#spotify iframe{width:100%;height:152px;border:0}
-#musicLabel{
- position:fixed;right:15px;bottom:225px;z-index:30;
- color:#c9fff7;font-size:11px;letter-spacing:1px;
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 5vw, 60px);
+  color: var(--cyan);
+  margin-bottom: 25px;
 }
-.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.quiz-options button{
- padding:14px;border:1px solid #68d8d5;border-radius:12px;
- background:#16495d;color:white;font-size:15px;
+
+.description {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #c7e9ef;
+  max-width: 720px;
 }
-.quiz-options button:hover{background:#167b83}
-#feedback{margin-top:15px;color:var(--cyan);font-weight:800}
-@media(max-width:700px){
- main{padding:85px 7% 245px;overflow-y:auto;align-items:center}
- .slide.active{grid-template-columns:1fr;gap:0}
- .visual{min-height:150px}
- .creature{font-size:120px}
- .orbit{width:180px;height:180px}
- .description{font-size:15px;margin:14px 0}
- #spotify{width:220px;height:90px;bottom:58px;right:8px}
- #spotify iframe{height:90px}
- #musicLabel{bottom:152px;right:10px}
- .quiz-options{grid-template-columns:1fr}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.card {
+  background: #ffffff0d;
+  border: 1px solid #72f5e833;
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+.card .emoji {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  color: var(--cyan);
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.card p {
+  color: #c7e9ef;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+footer {
+  position: fixed;
+  bottom: 22px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 11px 23px;
+  border: 1px solid #72f5e8;
+  border-radius: 30px;
+  background: #72f5e811;
+  color: white;
+  font-family: Nunito;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #72f5e8;
+  color: #031426;
+}
+
+#music {
+  position: fixed;
+  right: 18px;
+  top: 78px;
+  width: 270px;
+  z-index: 30;
+  background: #031a30dd;
+  border: 1px solid #72f5e855;
+  border-radius: 13px;
+  padding: 8px;
+  backdrop-filter: blur(12px);
+}
+
+.music-label {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 900;
+  margin: 0 0 5px 5px;
+}
+
+#music iframe {
+  display: block;
+  width: 100%;
+  height: 80px;
+  border: none;
+  border-radius: 8px;
+}
+
+@media(max-width:600px) {
+  #music {
+    width: 190px;
+    right: 8px;
+    top: 75px;
+  }
+
+  main {
+    padding: 155px 7% 100px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  footer {
+    bottom: 12px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div id="starCursor">⭐</div>
-<div class="fish" style="top:22%">🐠</div>
-<div class="fish" style="top:68%;animation-delay:-12s">🐟</div>
 
 <header>
- <div class="logo">✦ OCEAN WORLD</div>
- <div id="counter">01 / 30</div>
+  <div class="logo">OCEAN WORLD</div>
+  <div id="counter">01 / 05</div>
 </header>
 
-<main>
- <section class="slide active full">
-  <div class="eyebrow">A JOURNEY INTO THE UNKNOWN</div>
-  <h1>OCEAN<br><span class="highlight">WORLD</span></h1>
-  <p class="description">Khám phá thế giới kỳ diệu ẩn sâu dưới làn nước xanh.<br>Một hành trình gặp gỡ những sinh vật tuyệt đẹp và bí ẩn nhất hành tinh.</p>
-  <div class="visual" style="min-height:150px"><div class="creature">🌊 🪼 🐠</div></div>
-  <button class="action" onclick="nextSlide()">BẮT ĐẦU KHÁM PHÁ ↓</button>
- </section>
- <div id="slides"></div>
-</main>
-
-<div id="submarine">🚤</div>
-
-<div id="musicLabel">♫ LOVE. — WAVE TO EARTH</div>
-<div id="spotify">
- <iframe
-  src="https://open.spotify.com/embed/track/5mtTAScDytxMMqZj14NmlN?utm_source=generator&theme=0"
-  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-  loading="lazy">
- </iframe>
+<div id="music">
+  <div class="music-label">♫ NOW PLAYING</div>
+  <iframe
+    src="https://open.spotify.com/embed/track/5mtTAScDytxMMqZj14NmlN?utm_source=generator&theme=0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+  </iframe>
 </div>
 
+<main>
+
+<section class="slide active">
+  <div class="tag">WELCOME TO THE DEEP BLUE</div>
+  <h1>OCEAN<br><span style="color:#72f5e8">WORLD.</span></h1>
+  <p class="description">
+    Discover the mysterious beauty of our blue planet.
+    Dive into the fascinating world beneath the waves,
+    where countless wonders are waiting to be explored.
+  </p>
+  <p style="margin-top:30px;color:#72f5e8;letter-spacing:4px;font-size:12px">
+    EXPLORE • DISCOVER • PROTECT
+  </p>
+</section>
+
+<section class="slide">
+  <div class="tag">01 — INTRODUCTION</div>
+  <h2>The Blue Planet</h2>
+  <p class="description">
+    The ocean is one of the most important parts of our planet.
+    It covers around 71% of Earth's surface and plays a vital
+    role in supporting life, regulating climate and producing oxygen.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🌊</div>
+      <h3>71%</h3>
+      <p>Of Earth's surface is covered by oceans.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🐠</div>
+      <h3>Biodiversity</h3>
+      <p>Millions of marine species live in ocean ecosystems.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>Our Planet</h3>
+      <p>Oceans help regulate Earth's climate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">02 — MARINE LIFE</div>
+  <h2>Life Beneath Waves</h2>
+  <p class="description">
+    The ocean is home to extraordinary creatures.
+    From tiny plankton to enormous whales,
+    every organism plays an important role in the marine ecosystem.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🐬</div>
+      <h3>Dolphins</h3>
+      <p>Intelligent marine mammals known for their social behavior.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🐢</div>
+      <h3>Sea Turtles</h3>
+      <p>Ancient ocean travelers that help maintain healthy ecosystems.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🐙</div>
+      <h3>Octopuses</h3>
+      <p>Remarkable creatures with incredible problem-solving abilities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">03 — OCEAN THREATS</div>
+  <h2>A Fragile World</h2>
+  <p class="description">
+    Despite its beauty, the ocean faces serious environmental challenges.
+    Plastic pollution, climate change and overfishing
+    threaten marine habitats and wildlife.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🧴</div>
+      <h3>Plastic Pollution</h3>
+      <p>Plastic waste can harm marine animals and ecosystems.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌡️</div>
+      <h3>Ocean Warming</h3>
+      <p>Rising temperatures affect coral reefs and marine habitats.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎣</div>
+      <h3>Overfishing</h3>
+      <p>Unsustainable fishing can disrupt ocean food chains.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">04 — OUR RESPONSIBILITY</div>
+  <h2>Protect Our Ocean</h2>
+  <p class="description">
+    Protecting the ocean starts with small everyday actions.
+    Together, we can help preserve marine biodiversity
+    and create a healthier future for our planet.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">♻️</div>
+      <h3>Reduce Plastic</h3>
+      <p>Use reusable products and avoid unnecessary plastic.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌱</div>
+      <h3>Be Responsible</h3>
+      <p>Keep beaches clean and respect marine wildlife.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💙</div>
+      <h3>Spread Awareness</h3>
+      <p>Share knowledge and encourage others to protect the ocean.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
 <footer>
- <button class="navbtn" onclick="prevSlide()">‹</button>
- <div class="progress"><div id="progressFill"></div></div>
- <button class="navbtn" onclick="nextSlide()">›</button>
+  <div style="font-size:11px;letter-spacing:2px;color:#72f5e8">
+    THE DEEP BLUE
+  </div>
+
+  <div class="controls">
+    <button onclick="prevSlide()">← PREV</button>
+    <button onclick="nextSlide()">NEXT →</button>
+  </div>
 </footer>
 
 <script>
-const data=[
-["BÍ ẨN ĐẠI DƯƠNG","Điều gì đang ẩn dưới mặt nước?","Đại dương là một thế giới rộng lớn với những rạn san hô rực rỡ, những sinh vật kỳ lạ và cả những vùng biển sâu tối tăm.","🌊","Đại dương vẫn còn nhiều khu vực chưa được con người khám phá."],
-["HÀNH TINH XANH","Một thế giới bao la","Đại dương bao phủ khoảng 71% bề mặt Trái Đất. Đây là môi trường sống của vô số sinh vật và góp phần điều hòa khí hậu.","🌍","Phần lớn bề mặt hành tinh chúng ta là nước."],
-["CÁC TẦNG ĐẠI DƯƠNG","Càng sâu, càng bí ẩn","Ánh sáng mặt trời giảm dần theo độ sâu. Các nhà khoa học chia đại dương thành những vùng dựa trên lượng ánh sáng.","🌅","Vùng biển sâu có điều kiện sống rất khác với vùng mặt nước."],
-["SỰ SỐNG BIỂN CẢ","Một thế giới đa dạng","Từ sinh vật phù du nhỏ bé đến những loài cá voi khổng lồ, đại dương có hệ sinh thái vô cùng phong phú.","🪸","Mỗi sinh vật đều góp phần tạo nên sự cân bằng của hệ sinh thái."],
-["CÁ VOI XANH","Người khổng lồ hiền hòa","Cá voi xanh là loài động vật lớn nhất còn tồn tại trên Trái Đất. Chúng ăn chủ yếu là nhuyễn thể krill.","🐋","Cá voi xanh là động vật lớn nhất còn sống."],
-["CÁ NHÀ TÁNG","Thợ lặn của đại dương","Cá nhà táng có chiếc đầu rất lớn và khả năng lặn sâu để tìm thức ăn như mực.","🐳","Chúng sử dụng âm thanh để định hướng và tìm kiếm thức ăn."],
-["CÁ MẬP TRẮNG","Kẻ săn mồi ấn tượng","Cá mập trắng có giác quan nhạy bén và đóng vai trò quan trọng trong hệ sinh thái biển.","🦈","Cá mập không phải lúc nào cũng nguy hiểm với con người."],
-["CÁ ĐUỐI MANTA","Đôi cánh dưới nước","Cá đuối manta có thân hình rộng như đôi cánh và bơi nhẹ nhàng để lọc thức ăn.","🐟","Manta là một trong những loài cá đuối lớn nhất."],
-["CÁ HEO","Thông minh và thân thiện","Cá heo là động vật có vú sống dưới nước. Chúng giao tiếp bằng âm thanh và có đời sống xã hội phong phú.","🐬","Cá heo phải ngoi lên mặt nước để thở."],
-["CÁ HỀ","Ngôi nhà hải quỳ","Cá hề sống cộng sinh với hải quỳ. Mối quan hệ này đem lại lợi ích cho cả hai loài.","🐠","Cá hề có lớp chất nhầy giúp bảo vệ chúng khỏi xúc tu hải quỳ."],
-["CÁ NGỰA","Người cha đặc biệt","Ở cá ngựa, con đực mang trứng trong túi ấp và chăm sóc phôi cho đến khi cá con được sinh ra.","🐴","Cá ngựa có cách sinh sản rất độc đáo."],
-["BẠCH TUỘC","Bậc thầy ngụy trang","Bạch tuộc có thể thay đổi màu sắc và kết cấu da để hòa mình vào môi trường. Chúng cũng có khả năng học hỏi.","🐙","Bạch tuộc có ba trái tim."],
-["SỨA BIỂN","Vũ điệu trong làn nước","Sứa có cơ thể mềm, trong suốt và di chuyển nhờ những chuyển động co bóp nhẹ nhàng.","🪼","Sứa không có não và tim như con người."],
-["SAO BIỂN","Ngôi sao dưới đáy biển","Sao biển là động vật da gai. Một số loài có khả năng tái tạo lại cánh tay bị mất.","⭐","Sao biển không phải là loài cá."],
-["CÁ CẦN CÂU","Ánh đèn giữa bóng tối","Một số loài cá cần câu biển sâu có bộ phận phát sáng gần đầu để thu hút con mồi.","🐡","Ánh sáng có thể liên quan đến vi khuẩn phát quang."],
-["CÁ RỒNG BIỂN SÂU","Sinh vật của bóng đêm","Một số loài cá sống ở vùng biển sâu có cơ thể thích nghi với bóng tối và khả năng phát sáng.","🐉","Biển sâu có áp suất rất lớn."],
-["MỰC KHỔNG LỒ","Huyền thoại dưới đáy biển","Mực khổng lồ là loài động vật không xương sống sống ở vùng biển sâu, có đôi mắt rất lớn.","🦑","Mắt lớn giúp chúng tiếp nhận ánh sáng yếu."],
-["CÁ MẮT THÙNG","Đôi mắt kỳ lạ","Loài cá này có phần đầu trong suốt đặc biệt. Đôi mắt của chúng có thể xoay để quan sát môi trường.","👀","Đây là một trong những loài cá có hình dáng độc đáo."],
-["ÁNH SÁNG SINH HỌC","Khi đại dương tự phát sáng","Một số sinh vật tạo ra ánh sáng nhờ phản ứng hóa học trong cơ thể. Hiện tượng này gọi là phát quang sinh học.","✨","Ánh sáng có thể giúp tìm bạn tình, săn mồi hoặc tự vệ."],
-["RẠN SAN HÔ","Thành phố dưới nước","Rạn san hô là nơi sinh sống của nhiều loài sinh vật biển và có giá trị lớn đối với đa dạng sinh học.","🪸","San hô là động vật, không phải thực vật."],
-["CHUỖI THỨC ĂN","Ai ăn ai trong đại dương?","Năng lượng truyền qua các sinh vật: từ sinh vật sản xuất đến động vật ăn thực vật và động vật ăn thịt.","🐟","Các mắt xích trong chuỗi thức ăn liên kết chặt chẽ với nhau."],
-["VAI TRÒ SINH VẬT BIỂN","Giữ cân bằng sự sống","Sinh vật biển góp phần duy trì chuỗi thức ăn, chu trình dinh dưỡng và sự ổn định của hệ sinh thái.","🌏","Bảo vệ một loài cũng là góp phần bảo vệ hệ sinh thái."],
-["MỐI ĐE DỌA","Đại dương đang cần giúp đỡ","Rác thải nhựa, đánh bắt quá mức và biến đổi khí hậu đang gây áp lực lên môi trường biển.","🥀","Rác nhựa có thể gây hại cho nhiều loài sinh vật biển."],
-["BẢO VỆ ĐẠI DƯƠNG","Những hành động nhỏ","Hạn chế đồ nhựa dùng một lần, không xả rác, tiết kiệm tài nguyên và lan tỏa kiến thức bảo vệ biển.","💙","Mỗi hành động có trách nhiệm đều có ý nghĩa."],
-["NHÌN LẠI HÀNH TRÌNH","Chúng ta đã khám phá gì?","Từ những chú cá hề nhỏ bé đến cá voi xanh khổng lồ, đại dương là ngôi nhà của vô số điều kỳ diệu.","🌊","Đại dương là một phần không thể thiếu của hành tinh."],
-["5 ĐIỀU THÚ VỊ","Bạn có biết?","Cá heo thở bằng phổi. Cá ngựa đực ấp trứng. Bạch tuộc có ba trái tim. Cá voi xanh là động vật lớn nhất còn sống. Một số sinh vật biển tự phát sáng.","💡","Bạn vừa khám phá được bao nhiêu điều mới?"],
-["THỬ THÁCH KIẾN THỨC","Bạn đã sẵn sàng chưa?","Hãy thử sức với 5 câu hỏi về thế giới đại dương. Chọn đáp án đúng và xem mình khám phá được bao nhiêu!","🧠","Chúc bạn may mắn!"],
-["TRÒ CHƠI ĐẠI DƯƠNG","Kiểm tra kiến thức của bạn","Nhấn nút bên dưới để bắt đầu bài kiểm tra 5 câu hỏi nhé!","🎮","Mỗi câu trả lời đúng sẽ được cộng một điểm."],
-["KẾT QUẢ KHÁM PHÁ","Hoàn thành thử thách!","Cảm ơn bạn đã tham gia hành trình khám phá đại dương. Hãy tiếp tục tìm hiểu và chia sẻ tình yêu với thế giới biển.","🏆","Kiến thức là bước đầu tiên để bảo vệ thiên nhiên."],
-["LỜI TẠM BIỆT","The ocean is calling","Đại dương không chỉ đẹp mà còn là ngôi nhà của sự sống. Hãy cùng nhau bảo vệ màu xanh của hành tinh!","💙","THANK YOU FOR EXPLORING OCEAN WORLD."]
-];
+const slides = document.querySelectorAll('.slide');
+let current = 0;
 
-const quiz=[
-{q:"Động vật nào lớn nhất còn tồn tại trên Trái Đất?",a:["Cá mập trắng","Cá voi xanh","Cá heo","Mực khổng lồ"],c:1},
-{q:"Cá heo thở bằng gì?",a:["Mang","Da","Phổi","Vây"],c:2},
-{q:"Loài nào có ba trái tim?",a:["Bạch tuộc","Cá hề","Sứa","Cá ngựa"],c:0},
-{q:"San hô thuộc nhóm nào?",a:["Thực vật","Động vật","Đá","Tảo"],c:1},
-{q:"Điều nào giúp bảo vệ đại dương?",a:["Xả rác xuống biển","Dùng nhiều nhựa","Đánh bắt quá mức","Hạn chế nhựa dùng một lần"],c:3}
-];
+function showSlide(index) {
+  slides[current].classList.remove('active');
+  current = (index + slides.length) % slides.length;
+  slides[current].classList.add('active');
 
-const slidesBox=document.getElementById("slides");
-data.forEach((s,i)=>{
- const el=document.createElement("section");
- el.className="slide";
- el.innerHTML=`
- <div>
-  <div class="eyebrow">${String(i+2).padStart(2,"0")} — ${s[0]}</div>
-  <h2>${s[1]}</h2>
-  <p class="description">${s[2]}</p>
-  <div class="fact">✦ <b>Khám phá:</b> ${s[4]}</div>
-  ${i===26?'<button class="action" onclick="startQuiz()">BẮT ĐẦU TRẢ LỜI</button>':''}
- </div>
- <div class="visual"><div class="orbit"></div><div class="creature">${s[3]}</div></div>`;
- slidesBox.appendChild(el);
+  document.getElementById('counter').textContent =
+    String(current + 1).padStart(2, '0') +
+    ' / ' +
+    String(slides.length).padStart(2, '0');
+}
+
+function nextSlide() {
+  showSlide(current + 1);
+}
+
+function prevSlide() {
+  showSlide(current - 1);
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+  if (e.key === 'ArrowLeft') prevSlide();
 });
-
-const allSlides=[document.querySelector("main > .slide"),...document.querySelectorAll("#slides .slide")];
-let current=0,score=0,question=0,answered=false;
-
-function showSlide(n){
- current=Math.max(0,Math.min(n,29));
- allSlides.forEach((s,i)=>s.classList.toggle("active",i===current));
- document.getElementById("counter").textContent=String(current+1).padStart(2,"0")+" / 30";
- document.getElementById("progressFill").style.width=((current+1)/30*100)+"%";
- document.getElementById("submarine").style.left=`calc(${current/29*94}% - 5px)`;
-}
-function nextSlide(){showSlide(current+1)}
-function prevSlide(){showSlide(current-1)}
-document.addEventListener("keydown",e=>{
- if(e.key==="ArrowRight")nextSlide();
- if(e.key==="ArrowLeft")prevSlide();
-});
-
-function startQuiz(){
- question=0;score=0;answered=false;
- showSlide(28);renderQuestion();
-}
-function renderQuestion(){
- const el=allSlides[28];
- el.querySelector("h2").textContent="CÂU HỎI "+(question+1)+"/5";
- el.querySelector(".description").textContent=quiz[question].q;
- el.querySelector(".fact").innerHTML='<div class="quiz-options" id="options"></div><div id="feedback"></div>';
- const old=el.querySelector(".action");if(old)old.remove();
- quiz[question].a.forEach((answer,i)=>{
-  const b=document.createElement("button");b.textContent=answer;
-  b.onclick=()=>answerQuestion(i);
-  document.getElementById("options").appendChild(b);
- });
-}
-function answerQuestion(i){
- if(answered)return;answered=true;
- const correct=quiz[question].c;
- document.querySelectorAll("#options button").forEach((b,j)=>{
-  b.disabled=true;
-  if(j===correct)b.style.background="#087d70";
-  else if(j===i)b.style.background="#873c50";
- });
- if(i===correct)score++;
- const feedback=document.getElementById("feedback");
- feedback.textContent=i===correct?"✦ Chính xác! Tuyệt vời!":"Chưa chính xác! Hãy tiếp tục nhé.";
- const next=document.createElement("button");
- next.className="action";next.textContent=question===4?"XEM KẾT QUẢ":"CÂU TIẾP THEO →";
- next.onclick=()=>{
-  question++;answered=false;
-  if(question<5)renderQuestion();
-  else showScore();
- };
- feedback.appendChild(next);
-}
-function showScore(){
- const el=allSlides[28];
- el.querySelector("h2").textContent="BẠN ĐẠT "+score+"/5 ĐIỂM!";
- el.querySelector(".description").textContent=score===5?"Xuất sắc! Bạn là nhà khám phá đại dương tuyệt vời!":"Cảm ơn bạn đã tham gia! Hãy tiếp tục khám phá và học hỏi nhé.";
- el.querySelector(".fact").textContent="Mỗi kiến thức mới là một cách để yêu và bảo vệ đại dương.";
- const old=el.querySelector(".action");if(old)old.remove();
- const b=document.createElement("button");b.className="action";b.textContent="TIẾP TỤC →";b.onclick=()=>showSlide(29);
- el.querySelector("div").appendChild(b);
-}
-
-/* CON TRỎ SAO BIỂN VÀ BONG BÓNG */
-const cursor=document.getElementById("starCursor");
-document.addEventListener("mousemove",e=>{
- cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px";
- if(Math.random()>.88)makeBubble(e.clientX,e.clientY);
-});
-function makeBubble(x,y){
- const b=document.createElement("div");b.className="bubble";
- const size=5+Math.random()*12;
- b.style.width=size+"px";b.style.height=size+"px";
- b.style.left=x+"px";b.style.top=y+"px";
- document.body.appendChild(b);setTimeout(()=>b.remove(),3100);
-}
-
-/* GỢN SÓNG KHI NHẤN */
-const style=document.createElement("style");
-style.textContent="@keyframes ripple{to{width:100px;height:100px;opacity:0}}";
-document.head.appendChild(style);
-document.addEventListener("click",e=>{
- const r=document.createElement("div");
- r.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:8px;height:8px;border:2px solid #8afff3;border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);animation:ripple .7s ease-out forwards`;
- document.body.appendChild(r);setTimeout(()=>r.remove(),750);
-});
-
-showSlide(0);
 </script>
+
 </body>
 </html>
